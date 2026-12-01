@@ -1,0 +1,266 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the dated searches of the internal AI-assisted review and source retrieval (25 November 2026), refs.bib, REVIEW_SUMMARY.md and the paper (Sections 1, 11 and 13). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "For log-concave densities on R and 0 < q <= 3/5: h_q(f) >= (1/2) log(12 Var f), equality only for uniform densities; at q = 3/5, (int f^{3/5})^5 >= 12 Var f; false for every q > 3/5",
+   "unit": "statement",
+   "paperLocation": "Theorem 1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (sorted by date, to 25 November 2026); Semantic Scholar forward citations of Melbourne-Nayar-Roberto (DOI and arXiv 2309.01840) and Bialobrzeski-Nayar (arXiv 2108.10100); the Evidence Press corpus",
+     "query": "\"Renyi entropy\" AND log-concave AND variance; \"minimum entropy\" AND log-concave; Renyi AND log-concave AND uniform AND variance; au:Nayar AND entropy; au:Melbourne AND entropy; entropy AND variance AND log-concave; \"reverse entropy power\" AND Renyi; works citing MNR and BN"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Bialobrzeski-Nayar (arXiv 2108.10100), Melbourne-Nayar-Roberto (published version from an author page), Madiman-Nayar-Tkocz (arXiv 1811.00345), Bobkov-Madiman (arXiv 1006.2883); later-work check: Fradelizi-Gavalakis-Rapaport (arXiv 2607.23269)",
+     "query": "exact statement and scope of each cited result; which results and methods are credited to whom; whether any later work treats the nonsymmetric problem below order one"
+    }
+   ],
+   "closestPriorWork": "Bialobrzeski-Nayar 2023 and Madiman-Nayar-Tkocz 2021 (symmetric case, uniform optimal for q <= 1); Melbourne-Nayar-Roberto (one-sided exponential for q >= 1); BN p. 2 states the general case open for orders in (0,2)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no prior statement of the 3/5 threshold or of the inequality found in the searches; symmetric analogue credited"
+  },
+  {
+   "claim": "Existence and structure of minimisers for every 0 < q < 1: compact support, monotone, at most two log-affine pieces, no initial plateau",
+   "unit": "statement",
+   "paperLocation": "Theorem 4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (sorted by date, to 25 November 2026); Semantic Scholar forward citations of Melbourne-Nayar-Roberto (DOI and arXiv 2309.01840) and Bialobrzeski-Nayar (arXiv 2108.10100); the Evidence Press corpus",
+     "query": "\"Renyi entropy\" AND log-concave AND variance; \"minimum entropy\" AND log-concave; Renyi AND log-concave AND uniform AND variance; au:Nayar AND entropy; au:Melbourne AND entropy; entropy AND variance AND log-concave; \"reverse entropy power\" AND Renyi; works citing MNR and BN"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Bialobrzeski-Nayar (arXiv 2108.10100), Melbourne-Nayar-Roberto (published version from an author page), Madiman-Nayar-Tkocz (arXiv 1811.00345), Bobkov-Madiman (arXiv 1006.2883); later-work check: Fradelizi-Gavalakis-Rapaport (arXiv 2607.23269)",
+     "query": "exact statement and scope of each cited result; which results and methods are credited to whom; whether any later work treats the nonsymmetric problem below order one"
+    }
+   ],
+   "closestPriorWork": "Melbourne-Nayar-Roberto (analogous reduction for Shannon entropy, Sections 3.2-3.3)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "reduction method credited to MNR (after MNT); the structure statement for q < 1 is new within the searches"
+  },
+  {
+   "claim": "Uniform density is a first-order corner: every curved log-concave perturbation e^{-eps phi} on the same interval increases F_q at first order; only the tilt is decided at second order",
+   "unit": "statement",
+   "paperLocation": "Proposition 6, Remark 7",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (sorted by date, to 25 November 2026); Semantic Scholar forward citations of Melbourne-Nayar-Roberto (DOI and arXiv 2309.01840) and Bialobrzeski-Nayar (arXiv 2108.10100); the Evidence Press corpus",
+     "query": "\"Renyi entropy\" AND log-concave AND variance; \"minimum entropy\" AND log-concave; Renyi AND log-concave AND uniform AND variance; au:Nayar AND entropy; au:Melbourne AND entropy; entropy AND variance AND log-concave; \"reverse entropy power\" AND Renyi; works citing MNR and BN"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Bialobrzeski-Nayar (arXiv 2108.10100), Melbourne-Nayar-Roberto (published version from an author page), Madiman-Nayar-Tkocz (arXiv 1811.00345), Bobkov-Madiman (arXiv 1006.2883); later-work check: Fradelizi-Gavalakis-Rapaport (arXiv 2607.23269)",
+     "query": "exact statement and scope of each cited result; which results and methods are credited to whom; whether any later work treats the nonsymmetric problem below order one"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "restricted to perturbations on the same interval"
+  },
+  {
+   "claim": "Sharp constant: c(q) = (1/2) log 12 for q <= 3/5, strictly decreasing on [3/5, 1], 1 < c(q) < min{(1/2) log 12, log q/(q-1)} on (3/5, 1)",
+   "unit": "statement",
+   "paperLocation": "Corollary 8",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (sorted by date, to 25 November 2026); Semantic Scholar forward citations of Melbourne-Nayar-Roberto (DOI and arXiv 2309.01840) and Bialobrzeski-Nayar (arXiv 2108.10100); the Evidence Press corpus",
+     "query": "\"Renyi entropy\" AND log-concave AND variance; \"minimum entropy\" AND log-concave; Renyi AND log-concave AND uniform AND variance; au:Nayar AND entropy; au:Melbourne AND entropy; entropy AND variance AND log-concave; \"reverse entropy power\" AND Renyi; works citing MNR and BN"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Bialobrzeski-Nayar (arXiv 2108.10100), Melbourne-Nayar-Roberto (published version from an author page), Madiman-Nayar-Tkocz (arXiv 1811.00345), Bobkov-Madiman (arXiv 1006.2883); later-work check: Fradelizi-Gavalakis-Rapaport (arXiv 2607.23269)",
+     "query": "exact statement and scope of each cited result; which results and methods are credited to whom; whether any later work treats the nonsymmetric problem below order one"
+    }
+   ],
+   "closestPriorWork": "Melbourne-Nayar-Roberto Theorem 1.1 (c(1) = 1)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "uses MNR Theorem 1.1 for the Shannon endpoint"
+  },
+  {
+   "claim": "12 Var X <= N_{3/5}(X) <= 27 Var X and N_{3/5}(sum) <= (9/4) sum N_{3/5} for uncorrelated log-concave summands without symmetry",
+   "unit": "statement",
+   "paperLocation": "Section 12.1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (sorted by date, to 25 November 2026); Semantic Scholar forward citations of Melbourne-Nayar-Roberto (DOI and arXiv 2309.01840) and Bialobrzeski-Nayar (arXiv 2108.10100); the Evidence Press corpus",
+     "query": "\"Renyi entropy\" AND log-concave AND variance; \"minimum entropy\" AND log-concave; Renyi AND log-concave AND uniform AND variance; au:Nayar AND entropy; au:Melbourne AND entropy; entropy AND variance AND log-concave; \"reverse entropy power\" AND Renyi; works citing MNR and BN"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Bialobrzeski-Nayar (arXiv 2108.10100), Melbourne-Nayar-Roberto (published version from an author page), Madiman-Nayar-Tkocz (arXiv 1811.00345), Bobkov-Madiman (arXiv 1006.2883); later-work check: Fradelizi-Gavalakis-Rapaport (arXiv 2607.23269)",
+     "query": "exact statement and scope of each cited result; which results and methods are credited to whom; whether any later work treats the nonsymmetric problem below order one"
+    }
+   ],
+   "closestPriorWork": "Madiman-Nayar-Tkocz Corollary 18 (symmetric summands, same 9/4); Lutwak-Yang-Zhang maximum-entropy bound as recalled in MNT Section 5.1",
+   "verdict": "partially-known-cited",
+   "verdictNote": "only the removal of symmetry is new; 9/4 not claimed optimal"
+  },
+  {
+   "claim": "Conjecture: truncated exponentials minimise F_q for 3/5 < q < 1",
+   "unit": "statement",
+   "paperLocation": "Conjecture 9, Table 1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (sorted by date, to 25 November 2026); Semantic Scholar forward citations of Melbourne-Nayar-Roberto (DOI and arXiv 2309.01840) and Bialobrzeski-Nayar (arXiv 2108.10100); the Evidence Press corpus",
+     "query": "\"Renyi entropy\" AND log-concave AND variance; \"minimum entropy\" AND log-concave; Renyi AND log-concave AND uniform AND variance; au:Nayar AND entropy; au:Melbourne AND entropy; entropy AND variance AND log-concave; \"reverse entropy power\" AND Renyi; works citing MNR and BN"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Bialobrzeski-Nayar (arXiv 2108.10100), Melbourne-Nayar-Roberto (published version from an author page), Madiman-Nayar-Tkocz (arXiv 1811.00345), Bobkov-Madiman (arXiv 1006.2883); later-work check: Fradelizi-Gavalakis-Rapaport (arXiv 2607.23269)",
+     "query": "exact statement and scope of each cited result; which results and methods are credited to whom; whether any later work treats the nonsymmetric problem below order one"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "numerical evidence at orders 0.61 to 0.9 only; not proved"
+  },
+  {
+   "claim": "Method: exact certificate of positivity for exponential polynomials on a quadrant through an integrating-factor (iterated annihilator) lemma, 504 integer data",
+   "unit": "method",
+   "paperLocation": "Lemma 2, Section 5, Appendix A",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (sorted by date, to 25 November 2026); Semantic Scholar forward citations of Melbourne-Nayar-Roberto (DOI and arXiv 2309.01840) and Bialobrzeski-Nayar (arXiv 2108.10100); the Evidence Press corpus",
+     "query": "\"Renyi entropy\" AND log-concave AND variance; \"minimum entropy\" AND log-concave; Renyi AND log-concave AND uniform AND variance; au:Nayar AND entropy; au:Melbourne AND entropy; entropy AND variance AND log-concave; \"reverse entropy power\" AND Renyi; works citing MNR and BN"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Bialobrzeski-Nayar (arXiv 2108.10100), Melbourne-Nayar-Roberto (published version from an author page), Madiman-Nayar-Tkocz (arXiv 1811.00345), Bobkov-Madiman (arXiv 1006.2883); later-work check: Fradelizi-Gavalakis-Rapaport (arXiv 2607.23269)",
+     "query": "exact statement and scope of each cited result; which results and methods are credited to whom; whether any later work treats the nonsymmetric problem below order one"
+    }
+   ],
+   "closestPriorWork": "Melbourne-Nayar-Roberto Section 4.1 (parametrisation of two-piece densities)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "parametrisation credited to MNR; the integer certificate is new within the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Bialobrzeski, M. and Nayar, P., IEEE Trans. Inform. Theory 69(6) (2023) 3431-3438; arXiv:2108.10100",
+   "usedFor": "symmetric solution; open problem for orders in (0,2); q >= 2",
+   "readWhat": "whole arXiv version",
+   "evidenceLocator": "https://doi.org/10.1109/TIT.2023.3243956",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Melbourne, J., Nayar, P. and Roberto, C., Probab. Theory Related Fields 194(3-4) (2026) 2173-2191; arXiv:2309.01840",
+   "usedFor": "Shannon and q > 1 solution; rearrangement (Theorem 3.3, Propositions 3.2 and 3.5); Sections 3.2-3.3, Lemma 3.7, Theorem 3.6; Section 4.1 parametrisation",
+   "readWhat": "whole published version (author page)",
+   "evidenceLocator": "https://doi.org/10.1007/s00440-025-01431-3",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Madiman, M., Nayar, P. and Tkocz, T., IEEE Trans. Inform. Theory 67(1) (2021) 81-94; arXiv:1811.00345",
+   "usedFor": "symmetric q <= 1; Section 5.1; Corollary 18",
+   "readWhat": "whole arXiv version",
+   "evidenceLocator": "https://doi.org/10.1109/TIT.2020.3032371",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Bobkov, S. and Madiman, M., IEEE Trans. Inform. Theory 57(8) (2011) 4940-4954; arXiv:1006.2883",
+   "usedFor": "origin of the Shannon question",
+   "readWhat": "whole arXiv version",
+   "evidenceLocator": "https://doi.org/10.1109/TIT.2011.2158475",
+   "date": "2026-11-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Orders strictly between 3/5 and 1 are open",
+   "closingQuestion": "Are truncated exponentials the minimisers for 3/5 < q < 1?",
+   "triedOrSearched": "multistart 60-digit numerical optimisation over the reduced family at orders 0.61 to 0.9; first- and second-variation arguments to exclude a kink did not close",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Conjecture 9 and open problem 1 in Section 13",
+   "whyNotClosedNow": "Conjecture 9 and open problem 1 in Section 13"
+  },
+  {
+   "limitation": "Certified values at individual orders above 3/5",
+   "closingQuestion": "Can integer or interval certificates decide the minimiser at rational orders such as 2/3 or 4/5?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "days to weeks",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem 2 in Section 13",
+   "whyNotClosedNow": "open problem 2 in Section 13"
+  },
+  {
+   "limitation": "Optimality of the 9/4 sum constant",
+   "closingQuestion": "Is 9/4 optimal for sums?",
+   "triedOrSearched": "not claimed; consequence of Theorem 1 and the 27 upper bound",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as not claimed optimal in Section 12.1",
+   "whyNotClosedNow": "stated as not claimed optimal in Section 12.1"
+  },
+  {
+   "limitation": "One dimension only",
+   "closingQuestion": "Does the second-order prediction stay globally exact for s-concave, discrete log-concave or higher-dimensional convex-body laws?",
+   "triedOrSearched": "second-order computation sketched only",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem 4 in Section 13",
+   "whyNotClosedNow": "open problem 4 in Section 13"
+  },
+  {
+   "limitation": "Fradelizi-Guedon localisation theorem is named only as stated in MNR",
+   "closingQuestion": "Does any claim depend on the original paper?",
+   "triedOrSearched": "it is not cited separately; the reduction in Section 4 is self-contained",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit check() with exit 1; a negated certificate datum exits 1 under -O",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "arXiv and Semantic Scholar citation searches; all cited works read",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-25",
+  "proposals": [
+   "state the supercritical conjecture with numerical evidence",
+   "local kink exclusion just above 3/5",
+   "corner property of the uniform density",
+   "monotonicity and bounds for the sharp constant",
+   "make the certificate legible in print"
+  ],
+  "actions": [
+   "done: Section 11, Conjecture 9, Table 1",
+   "not landed: zero counting on the stationarity function does not close; open problem 1",
+   "done: Proposition 6",
+   "done: Corollary 8",
+   "done: Appendices A and B, Lemma 2 example"
+  ]
+ }
+}

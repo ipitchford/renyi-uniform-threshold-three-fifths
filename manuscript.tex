@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{booktabs,array,graphicx,xcolor,xurl}
+\usepackage{hyperref,microtype}
+\definecolor{plum}{HTML}{684D70}
+\hypersetup{colorlinks=true,linkcolor=plum,urlcolor=plum,citecolor=plum,
+  pdftitle={The exact Renyi order threshold for uniform entropy minimisers under log-concavity},
+  pdfauthor={Anonymous}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{The exact R\'enyi order threshold for uniform entropy minimisers under log-concavity}
+\author{Anonymous}
+\date{25 November 2026\\ DOI \href{https://doi.org/10.5281/zenodo.24725892}{10.5281/zenodo.24725892}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Among all log-concave probability densities on the real line with a given variance, which one has the smallest R\'enyi entropy? For orders above one the answer is a one-sided exponential (Melbourne, Nayar and Roberto); for orders below one the question was left open by Bia\l{}obrzeski and Nayar. We prove that the uniform distribution is the minimiser exactly for orders $0<q\le 3/5$, with equality only for uniform densities. At the critical order the sharp inequality reads $(\int f^{3/5})^5\ge 12\Var(f)$. For every order above $3/5$, arbitrarily small exponential tilts of a uniform density do better, so $3/5$ is the exact threshold. The proof reduces the problem, by rearrangement and a degrees-of-freedom argument, to densities whose logarithm has at most two affine pieces, and settles that three-parameter family with an exact certificate of 504 nonnegative integers. For every order below one we also show that minimisers exist, have compact support, are monotone, have at most two log-affine pieces and no flat initial piece, and that every curved log-concave perturbation $e^{-\varepsilon\phi}$ of the uniform density on its own support increases the objective at first order. The sharp constant is strictly decreasing on $[3/5,1]$ and, for $3/5<q<1$, lies strictly between the Shannon value and the uniform value. Multistart numerical optimisation over the reduced family, at every order tested between $0.61$ and $0.9$, finds no density better than the best truncated exponential; we conjecture that truncated exponentials are the minimisers throughout $(3/5,1)$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+This section explains the question, why it is asked, what was known, what this paper adds and how the argument runs.
+
+\subsection{The question}
+Let $X$ be a real random variable with probability density $f$. Its \emph{R\'enyi entropy of order} $q\in(0,1)\cup(1,\infty)$ is
+\[
+h_q(X)=h_q(f)=\frac{1}{1-q}\log\int_{\mathbb R}f(x)^q\,dx ,
+\]
+with natural logarithms throughout. The limit $q\to1$ gives the Shannon entropy $h(f)=-\int f\log f$, and $q\to0$ gives $h_0(f)=\log|\{f>0\}|$, the logarithm of the length of the support. Every $h_q$ measures how spread out $X$ is; for fixed $f$ it decreases as $q$ increases. A density is \emph{log-concave} if $f=e^{-V}$ for a convex function $V:\mathbb R\to(-\infty,+\infty]$. Uniform, exponential, Gaussian and Gamma densities with shape at least one are examples. Every log-concave density has exponentially decaying tails, so all its moments are finite, and it has positive variance.
+
+Entropy and variance both measure spread, and they are invariant in the same way under translation and scaling: the quantity
+\[
+F_q(f)=h_q(f)-\tfrac12\log\Var(f)
+\]
+does not change when $X$ is replaced by $aX+b$ with $a\neq0$. The question studied here is:
+\begin{center}
+\emph{for a given order $q$, what is the smallest value of $F_q$ over all log-concave densities on $\mathbb R$, and which densities attain it?}
+\end{center}
+Without a shape restriction there is no positive answer: a density concentrated on two far-apart short intervals has tiny entropy and large variance. Log-concavity rules this out and makes the minimum finite.
+
+\subsection{Why it matters}
+For a fixed variance the Gaussian has the \emph{largest} Shannon entropy. A lower bound of the opposite kind, valid for a natural class of densities, is a \emph{reverse} Boltzmann inequality. Such bounds convert variance information into entropy information. They are used to bound the capacity of additive-noise channels with log-concave noise, to compare entropy powers of sums (reverse entropy power inequalities), and in convex geometry, where log-concave densities arise as marginals of uniform measures on convex bodies \cite{BM,MNT,MNR}. R\'enyi entropies of order below one weight the bulk of a distribution more evenly than Shannon entropy and appear, for example, in one-shot source-coding and guessing bounds. Knowing the exact minimiser for each order shows exactly how far these reverse inequalities can be pushed.
+
+\subsection{What was known}
+Write $c(q)=\inf F_q$ over log-concave densities, so that $h_q(f)\ge c(q)+\frac12\log\Var(f)$ is the sharp reverse inequality. The uniform density on an interval of length $\ell$ has $h_q=\log\ell$ and variance $\ell^2/12$, so $F_q(\text{uniform})=\frac12\log12$ for every $q$. The one-sided exponential $e^{-x}\mathbf 1_{x\ge0}$ has variance one and $F_q=\log q/(q-1)$ (equal to $1$ at $q=1$).
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Class and order & Minimiser of $F_q$ & Source\\
+\midrule
+Symmetric, $q\le q^*\approx1.241$ & uniform & \cite{MNT} ($q\le1$), \cite{BN}\\
+Symmetric, $q> q^*$ & symmetric exponential & \cite{BN}\\
+All log-concave, $q=1$ (Shannon) & one-sided exponential & \cite{MNR}, Thm 1.1\\
+All log-concave, $q>1$ & one-sided exponential & \cite{MNR}, Cor.~1.2 ($q\ge2$: \cite{BN})\\
+All log-concave, $0<q<1$ & open & stated open in \cite{BN}, p.~2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bia\l{}obrzeski and Nayar \cite{BN} solved the symmetric problem for all orders and recorded that the minimisation is open for arbitrary log-concave densities at orders in $(0,2)$. Melbourne, Nayar and Roberto \cite{MNR} then proved that the one-sided exponential minimises Shannon entropy at fixed variance, answering a question of Bobkov and Madiman \cite{BM}, and deduced the same for all orders above one. After their work the open range is $0<q<1$. Removing symmetry matters: in the general class the one-sided exponential does better than the symmetric one, so the extremiser changes.
+
+\subsection{What is new}
+\begin{itemize}
+\item \textbf{The uniform regime is exactly $0<q\le3/5$ (Theorem~\ref{thm:main}).} For every log-concave $f$ and $0<q\le3/5$, $h_q(f)\ge\frac12\log(12\Var f)$, with equality only for uniform densities; for every $q>3/5$ the bound fails. At $q=3/5$ the inequality is $(\int f^{3/5})^5\ge12\Var f$.
+\item \textbf{Structure of minimisers below order one (Theorem~\ref{thm:structure}).} For every $0<q<1$ a minimiser exists; every minimiser has compact support, is monotone up to reflection, has a logarithm with at most two affine pieces, and is either uniform or strictly monotone. So the open range $3/5<q<1$ reduces to a three-parameter family.
+\item \textbf{The uniform density is a corner (Proposition~\ref{prop:corner}).} At the uniform density, every log-concave perturbation $e^{-\varepsilon\phi}$ on the same interval, with $\phi$ convex, Lipschitz and not affine, increases $F_q$ at first order, by an explicit amount independent of $q$. Only the tilt direction is decided at second order, and its second-order coefficient changes sign exactly at $q=3/5$.
+\item \textbf{The sharp constant (Corollary~\ref{cor:constant}).} $c(q)=\frac12\log12$ for $q\le3/5$; $c$ is strictly decreasing on $[3/5,1]$ (with $c(1)=1$ from \cite{MNR}), satisfies $1<c(q)<\min\{\frac12\log12,\log q/(q-1)\}$ for $3/5<q<1$, and $c(q)\to1$ as $q\to1$.
+\item \textbf{A conjecture for $3/5<q<1$ (Section~\ref{sec:supercritical}).} Multistart numerical optimisation over the reduced family, at orders from $0.61$ to $0.9$, finds no density better than the best truncated exponential. We conjecture that truncated exponentials are the minimisers in this range; near $q=3/5$ the optimal truncation is given by an explicit series.
+\item \textbf{A reverse entropy-power inequality without symmetry (Section~\ref{sec:consequences}).} The new lower bound removes the symmetry assumption from a known consequence at order $3/5$.
+\end{itemize}
+Why $3/5$? Tilting the uniform density on $[0,1]$ to $f_t\propto e^{-tx}$ lowers its R\'enyi entropy by about $q t^2/24$ and its log-variance term $\frac12\log\Var$ by about $t^2/40$. The tilt helps the minimisation exactly when $q/24>1/40$, that is $q>3/5$. The content of Theorem~\ref{thm:main} is that this second-order prediction is globally exact: no other log-concave density, near or far from uniform, does better when $q\le3/5$.
+
+\subsection{How the proof works}
+The argument has four steps. (i) Replacing $f$ by its decreasing rearrangement keeps $h_q$, can only increase the variance, and keeps log-concavity \cite{MNR}. (ii) A density that minimises $\int f^q$ under fixed first and second moments must have a logarithm with at most two affine pieces, because otherwise four explicit perturbations would leave a direction that keeps the constraints and, by strict concavity of $r\mapsto r^q$, lowers $\int f^q$. This is the degrees-of-freedom argument of \cite[Section 3.2]{MNR} (after \cite{MNT}), applied to the functional $\int f^q$; \cite[Section 3.3, Lemma 3.7]{MNR} gives an alternative route through a localisation theorem of Fradelizi and Gu\'edon. We give a short self-contained version with the four perturbation directions written out. (iii) For decreasing two-piece densities the inequality at $q=3/5$ becomes an explicit inequality between exponential polynomials in three parameters. A finite list of 504 nonnegative integers proves it on the whole unbounded parameter domain, through an elementary integrating-factor lemma. (iv) Truncation passes to unbounded supports, and a separate tail-trimming lemma shows that an equality case cannot have unbounded support, which yields the equality cases.
+
+\subsection{Roadmap}
+Section~\ref{sec:statement} states the main theorem. Sections~\ref{sec:rearr}--\ref{sec:unbounded} prove the inequality: rearrangement, reduction to two pieces, the certificate, and unbounded supports. Section~\ref{sec:equality} classifies equality and Section~\ref{sec:sharp} proves sharpness. Section~\ref{sec:branch} analyses the truncated-exponential family near $q=3/5$. Section~\ref{sec:structure} proves the structure theorem for all $q<1$, the corner property of the uniform density and the bounds on the sharp constant. Section~\ref{sec:supercritical} reports the numerical evidence and the conjecture for $3/5<q<1$. Section~\ref{sec:consequences} gives the entropy-power and quantile consequences, and Section~\ref{sec:open} lists open problems. Appendix~\ref{app:data} contains the complete certificate.
+
+\section{Main theorem}\label{sec:statement}
+
+This section states the main result and reduces it to the critical order.
+
+\begin{theorem}[exact uniform-minimising threshold]\label{thm:main}
+Let $X$ have a log-concave probability density $f$ on $\mathbb R$, and write $\sigma^2=\Var X$. For $0<q\le 3/5$,
+\begin{equation}\label{eq:main}
+h_q(X)=\frac{1}{1-q}\log\int_{\mathbb R}f^q\ \ge\ \frac12\log(12\sigma^2).
+\end{equation}
+Equality holds precisely for uniform distributions on intervals (up to null sets). The statement extends to $q=0$, with $h_0=\log|\{f>0\}|$ allowed to be $+\infty$. For each $q>3/5$ a sufficiently small nonzero exponential tilt of a uniform density violates \eqref{eq:main}. Thus $3/5$ is the largest R\'enyi order for which the uniform lower bound holds throughout the one-dimensional log-concave class.
+\end{theorem}
+
+Since $h_q$ decreases in $q$, it suffices to prove \eqref{eq:main} at $q=3/5$; there, raising to the fifth power, it reads
+\begin{equation}\label{eq:critical}
+\Bigl(\int_{\mathbb R}f^{3/5}\Bigr)^5\ \ge\ 12\Var(f).
+\end{equation}
+For a uniform density on an interval of length $\ell$ both sides equal $\ell^2$. The equality cases for $q<3/5$ follow from those at $q=3/5$, because $h_q\ge h_{3/5}$. Sharpness for $q>3/5$ is proved in Section~\ref{sec:sharp}.
+
+\section{Decreasing rearrangement}\label{sec:rearr}
+
+This section shows that it is enough to prove \eqref{eq:critical} for nonincreasing densities on $[0,\infty)$.
+
+For a density $f$ write $f^\downarrow$ for its equimeasurable nonincreasing rearrangement on $[0,\infty)$: the nonincreasing function with $|\{f^\downarrow>s\}|=|\{f>s\}|$ for every $s>0$. It preserves every integral $\int\Phi(f)$ with $\Phi(0)=0$ for which either side is defined; in particular it preserves $\int f^q$ and hence $h_q$. Melbourne, Nayar and Roberto proved \cite[Theorem 3.3, Propositions 3.2 and 3.5]{MNR} that for log-concave $f$,
+\begin{equation}\label{eq:rearr}
+\Var(f)\le\Var(f^\downarrow),\qquad f^\downarrow\text{ is log-concave}.
+\end{equation}
+For completeness we sketch why. The positive superlevel sets of a log-concave $f$ are intervals $[\alpha(s),\beta(s)]$, with $\alpha$ nondecreasing and $\beta$ nonincreasing in the level $s$. Put $d\theta(s)=(\beta(s)-\alpha(s))\,ds$, a probability measure. The layer-cake formula writes $f$ as the $\theta$-mixture of uniform densities on $[\alpha(s),\beta(s)]$, and $f^\downarrow$ as the same mixture of uniforms on $[0,\beta(s)-\alpha(s)]$. A direct computation of the two variances gives
+\[
+\Var(f)-\Var(f^\downarrow)=\Cov_\theta(\alpha,\beta)\le0,
+\]
+because $\alpha$ and $\beta$ are oppositely monotone (truncate first if the endpoints are unbounded). For log-concavity: if $L(s)=\beta(s)-\alpha(s)$ denotes the superlevel length, then log-concavity of $f$ gives $[\alpha,\beta](s^{\lambda}t^{1-\lambda})\supseteq\lambda[\alpha,\beta](s)+(1-\lambda)[\alpha,\beta](t)$, hence $L(s^\lambda t^{1-\lambda})\ge\lambda L(s)+(1-\lambda)L(t)$; the superlevel sets of $f^\downarrow$ are the intervals $[0,L(s)]$, which satisfy the same inclusion, so $f^\downarrow$ is log-concave.
+
+Consequently, \eqref{eq:critical} for nonincreasing log-concave densities implies it for all log-concave densities. The equality argument in Section~\ref{sec:equality} must allow for the possibility that rearrangement strictly increased the variance; it does.
+
+\section{Reduction to at most two affine pieces}\label{sec:reduction}
+
+This section shows that, on a compact interval with prescribed first two moments, a minimiser of $\int f^q$ has a logarithm with at most two affine pieces, and deduces that \eqref{eq:critical} need only be checked for such densities.
+
+The route is the degrees-of-freedom argument sketched by Melbourne, Nayar and Roberto \cite[Section 3.2]{MNR} for Shannon entropy, following \cite{MNT}: truncation, attainment, and a perturbation that keeps three moment constraints. Their Section 3.3 (Lemma 3.7) gives an alternative proof through a localisation theorem of Fradelizi and Gu\'edon \cite[Theorem 3.6]{MNR}, which applies to any functional that is concave and upper semicontinuous on the relevant set, in particular to $\int f^q$ for $0<q<1$. We write the argument out for $\int f^q$, with the four perturbation directions explicit, because the same perturbation is reused in Section~\ref{sec:structure}. For $0<q<1$ put $J_q(f)=\int f^q$.
+
+\subsection{Existence at fixed first two moments}
+Fix a compact interval $K$ and numbers $m_1,m_2$ with $m_2-m_1^2=\sigma^2>0$ for which the set $\mathcal C$ of log-concave probability densities supported in $K$ with first moment $m_1$ and second moment $m_2$ is nonempty. Then $J_q$ attains its minimum on $\mathcal C$.
+
+Compactness rests on the elementary bound
+\begin{equation}\label{eq:Mbound}
+\|f\|_\infty^2\,\Var(f)\le2\qquad\text{for log-concave }f.
+\end{equation}
+By \eqref{eq:rearr} it suffices to prove it for nonincreasing $f$ on $[0,\infty)$, whose maximum is $M=f(0^+)$. Rescale space so that $M=1$, and compare $f$ with $e(x)=e^{-x}\mathbf 1_{x\ge0}$, which also has mass one and maximum one. The function $\log f(x)+x$ is concave and vanishes at $0^+$, so $f-e$ changes sign at most once, from $+$ to $-$. Since $\int(f-e)=0$, for every nondecreasing $\varphi$ we get $\int\varphi\,(f-e)\le0$; with $\varphi(x)=x^2$ this gives $\Var(f)\le\int x^2f\le\int x^2e=2$. (This comparison is the one used in \cite[Section 3.2]{MNR}.)
+
+Thus every density in $\mathcal C$ is bounded by $\sqrt2/\sigma$. A log-concave density is unimodal, so densities in $\mathcal C$ have uniformly bounded total variation on $K$. Helly's selection principle gives a subsequence of a minimising sequence converging almost everywhere; dominated convergence preserves mass, both moments and $J_q$; and log-concavity passes to the limit after choosing its upper semicontinuous representative. The limit lies in $\mathcal C$ and minimises $J_q$.
+
+\subsection{Four perturbation directions}
+Let $f=e^{-V}$ be a minimiser of $J_q$ on $\mathcal C$, with support interval $S\subseteq K$ and $V$ convex and finite on the interior of $S$. Suppose the distributional second derivative $V''$ (a nonnegative measure on the interior of $S$) is not concentrated at a single point. Then we can choose two disjoint compact subsets of the interior of $S$ carrying positive curvature mass; let $\mu_1,\mu_2$ be the restrictions of $V''$ to them, and set
+\[
+u_i(x)=\int(x-t)_+\,d\mu_i(t),\qquad i=1,2 .
+\]
+The four functions $1,x,u_1,u_2$ are linearly independent on the interior of $S$: two distributional derivatives turn a linear relation among them into a relation between the nonzero measures $\mu_1,\mu_2$, which have disjoint supports.
+
+For coefficients $a,b,c_1,c_2$ small enough, $w=a+bx+c_1u_1+c_2u_2$ is bounded on $K$ with $1+w\ge\frac12$ and $|w''|\le\kappa V''$ as measures, where $\kappa\le\frac14$. Then $f(1+w)=e^{-V+\log(1+w)}$ is still log-concave, because
+\begin{equation}\label{eq:chain}
+\bigl[-V+\log(1+w)\bigr]''=-V''+\frac{w''}{1+w}-\frac{(w')^2}{(1+w)^2}\,dx\ \le\ -V''+2\kappa V''\le0 .
+\end{equation}
+Here $w$ is locally Lipschitz with $w'$ of locally bounded variation, so the chain rule holds in the distributional sense (alternatively, smooth $\mu_i$ and pass to the limit). The same holds with $w$ replaced by $-w$.
+
+The three linear conditions $\int x^jf(x)w(x)\,dx=0$, $j=0,1,2$, have a nonzero solution in the four-dimensional space spanned by $1,x,u_1,u_2$. For that $w$ and small $\varepsilon>0$, both $f_\pm=f(1\pm\varepsilon w)$ belong to $\mathcal C$. As $w\ne0$ on a set where $f>0$ and $r\mapsto r^q$ is strictly concave,
+\[
+J_q(f)>\tfrac12J_q(f_+)+\tfrac12J_q(f_-),
+\]
+so one of $f_\pm$ has smaller $J_q$, contradicting minimality. Hence $V''$ is concentrated at one point or vanishes: $V$ is affine on $S$ or the maximum of two affine functions. We say $f$ is \emph{two-piece log-affine}.
+
+\subsection{Consequence for the inequality}
+Let $f$ be log-concave with compact support $K$, and let $g$ minimise $J_q$ on $\mathcal C$ with the moments of $f$. Then $h_q(f)\ge h_q(g)=h_q(g^\downarrow)$ and $\Var(g^\downarrow)\ge\Var(g)=\Var(f)$, so
+\[
+h_q(f)-\tfrac12\log\Var(f)\ \ge\ h_q(g^\downarrow)-\tfrac12\log\Var(g^\downarrow).
+\]
+The rearrangement $g^\downarrow$ is again two-piece log-affine. Indeed, let the potential $V$ of $g$ have slopes $\lambda_1<\lambda_2$ on its two pieces, and let $L(s)=|\{V\le s\}|$. If both slopes are positive (or both negative), $L$ is piecewise linear with two pieces before it becomes constant. If $\lambda_1<0<\lambda_2$, the sublevel set first grows at rate $1/|\lambda_1|+1/\lambda_2$ until it reaches one endpoint of the support, and then at the single remaining rate; again at most two linear pieces. In every case $L$ is concave, and the potential of $g^\downarrow$, which is the inverse function of $L$, is convex with at most two affine pieces. A zero slope produces an initial plateau. Therefore \eqref{eq:critical} holds for compactly supported log-concave densities once it holds for nonincreasing two-piece log-affine densities, including those with an initial plateau.
+
+\section{The two-piece inequality and its exact certificate}\label{sec:certificate}
+
+This section proves \eqref{eq:critical} for nonincreasing two-piece log-affine densities by reducing it to the positivity of six explicit exponential polynomials and certifying that positivity with finitely many integers.
+
+\subsection{Parametrisation}
+Suppose first that both slopes are positive. After translating and rescaling space, and multiplying by a constant (which does not affect \eqref{eq:critical} after normalisation), such a density is proportional to
+\[
+g(t)=
+\begin{cases}
+ e^{-t/a},&-ax\le t\le0,\\
+ e^{-t},&0\le t\le y,\\
+ 0,&\text{otherwise},
+\end{cases}
+\qquad a\ge1,\quad x,y\ge0,\quad x+y>0 .
+\]
+Here $1/a\le1$ is the ratio of the two slopes, $x$ and $y$ measure the two pieces in logarithmic units, and $a=1$, $x=0$ or $y=0$ are the degenerate cases of one affine piece. This is the parametrisation of \cite[Section 4.1]{MNR} with their second slope parameter set to one and $y$ replaced by $-y$. Write $Z=\int g$, $A=\int g^{3/5}$ and $M_j=\int t^jg(t)\,dt$. Direct integration gives
+\begin{equation}\label{eq:moments}
+\begin{aligned}
+Z&=a(e^x-1)+1-e^{-y},\\
+A&=\tfrac53\{a(e^{3x/5}-1)+1-e^{-3y/5}\},\\
+M_1&=a^2\{e^x(1-x)-1\}+1-e^{-y}(1+y),\\
+M_2&=a^3\{e^x(x^2-2x+2)-2\}+2-e^{-y}(y^2+2y+2).
+\end{aligned}
+\end{equation}
+For the probability density $f=g/Z$ we have $\int f^{3/5}=A Z^{-3/5}$ and $\Var f=M_2/Z-M_1^2/Z^2$, so multiplying \eqref{eq:critical} by $Z^3>0$ shows that it is exactly
+\begin{equation}\label{eq:reduced}
+A^5-12Z^2M_2+12ZM_1^2\ge0 .
+\end{equation}
+Substitute $x=5u$, $y=5v$, $a=1+c$ with $c,u,v\ge0$. Clearing the denominator $3^5$ and the negative exponentials gives the exact identity
+\begin{equation}\label{eq:expansion}
+243\,e^{15v}\bigl\{A^5-12Z^2M_2+12ZM_1^2\bigr\}=\sum_{k=0}^5 c^k C_k(u,v),
+\end{equation}
+where each $C_k$ is a finite sum of terms $d\,u^iv^je^{ru+sv}$ with integers $d,r,s$, $0\le r,s\le15$ and $0\le i,j\le2$. Altogether there are 157 terms; Appendix~\ref{app:terms} lists all of them. Since $c\ge0$, inequality \eqref{eq:reduced} follows once each $C_k$ is nonnegative on the quadrant $u,v\ge0$.
+
+\subsection{A positivity lemma for exponential polynomials}
+\begin{lemma}\label{lem:positivity}
+Let $r_0,\dots,r_{N-1}$ and $s_0,\dots,s_{M-1}$ be real numbers, listed in a fixed order, and let $F(u,v)$ be a function annihilated by $\prod_{p=0}^{N-1}(\partial_u-r_p)$ and by $\prod_{\ell=0}^{M-1}(\partial_v-s_\ell)$. Put
+\[
+d_{ij}=\Bigl[\prod_{p<i}(\partial_u-r_p)\prod_{\ell<j}(\partial_v-s_\ell)F\Bigr](0,0),\qquad 0\le i<N,\ 0\le j<M .
+\]
+Let $B_i$ be the convolution on $[0,\infty)$ of $e^{r_0t},\dots,e^{r_it}$ (so $B_0(t)=e^{r_0t}$), and define $D_j$ from the $s_\ell$ in the same way. Then
+\begin{equation}\label{eq:basis}
+F(u,v)=\sum_{i=0}^{N-1}\sum_{j=0}^{M-1}d_{ij}\,B_i(u)\,D_j(v)\qquad(u,v\ge0).
+\end{equation}
+In particular, if every $d_{ij}\ge0$ then $F\ge0$ on $[0,\infty)^2$.
+\end{lemma}
+
+\begin{proof}
+In one variable, put $F_i=\prod_{p<i}(\partial-r_p)F$, so $F_N=0$ and $(\partial-r_i)F_i=F_{i+1}$. Variation of constants gives $F_i(u)=F_i(0)e^{r_iu}+\int_0^ue^{r_i(u-w)}F_{i+1}(w)\,dw$, and iterating from $i=0$ yields $F=\sum_iF_i(0)B_i$. Applying this in $u$ and then, to each coefficient function, in $v$ (the operators in $u$ and $v$ commute) gives \eqref{eq:basis}. Each $B_i$ and $D_j$ is a convolution of positive functions, hence nonnegative, and positive at positive arguments. The exponents need not be nonnegative.
+\end{proof}
+
+For an exponential polynomial $\sum d\,u^ie^{ru}$ the natural node list contains each exponent $r$ with multiplicity one more than the largest power of $u$ that accompanies it; the product operator then annihilates every term. We always list nodes in increasing order; the data $d_{ij}$ depend on this order.
+
+\subsection{A one-variable example: the constant coefficient}
+The constant coefficient is a function of $u+v$ alone: $C_0(u,v)=G(u+v)$ with
+\[
+\begin{aligned}
+G(t)={}&209e^{15t}-15625e^{12t}+(72900t^2+8748)e^{10t}+31250e^{9t}\\
+&-31250e^{6t}-(72900t^2+8748)e^{5t}+15625e^{3t}-209 .
+\end{aligned}
+\]
+Its node list is $(0,3,5,5,5,6,9,10,10,10,12,15)$: the exponents $5$ and $10$ carry $t^2$ and so appear three times. The twelve data of Lemma~\ref{lem:positivity} are
+\[
+(d_0,\dots,d_{11})=364500000\cdot(0,0,0,0,0,0,0,0,0,39,468,2090).
+\]
+Hence $G(t)=364500000\,(39B_9+468B_{10}+2090B_{11})(t)$, which is positive for every $t>0$; near zero $G(t)=\frac{1096875}{28}t^9+O(t^{10})$. In the same way $C_5(u,v)=e^{15v}G(u)$.
+
+\subsection{The certificate}
+For each $k$ the $u$-node list of $C_k$ is the list above, and the $v$-node lists are:
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+$k$ & $v$-nodes & data matrix & positive entries \\
+\midrule
+0 & $0,3,5,5,5,6,9,10,10,10,12,15$ & $12\times12$ & 99 \\
+1 & $3,5,5,5,6,9,10,10,10,12,15$ & $12\times11$ & 97 \\
+2 & $5,5,6,9,10,10,10,12,15$ & $12\times9$ & 74 \\
+3 & $5,9,10,10,12,15$ & $12\times6$ & 42 \\
+4 & $10,12,15$ & $12\times3$ & 15 \\
+5 & $15$ & $12\times1$ & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+In total there are $504$ data, all integers; $330$ are positive and the remaining $174$ are zero; none is negative. Appendix~\ref{app:data} prints all of them. By Lemma~\ref{lem:positivity}, $C_k\ge0$ on the quadrant for every $k$, which proves \eqref{eq:reduced}.
+
+The certificate is computer-assisted but exact: every datum is an integer obtained by differentiating the explicit terms of Appendix~\ref{app:terms}, and a reader can check any entry by hand from those terms. Three programs reproduce it with exact integer arithmetic. The first (standard library only) builds \eqref{eq:expansion} from \eqref{eq:moments} and computes the data by iterated differential operators. The second (SymPy) derives \eqref{eq:moments} by symbolic integration of $g$, confirms the reduction \eqref{eq:reduced} and the 157 terms, and recomputes all 504 data by a different method, a Laplace-transform triangular solve. The third checks that the printed tables equal the computed data. No floating-point number enters any sign decision.
+
+\subsection{Strictness and the plateau case}
+Since $c\ge0$ and every $C_k\ge0$, the left side of \eqref{eq:expansion} is at least $C_0(u,v)=G(u+v)>0$ whenever $x+y>0$. So every two-piece density with positive slopes that is not uniform satisfies \eqref{eq:critical} strictly.
+
+An initial plateau of length $\ell\ge0$ followed by a segment of slope one and length $y>0$ is the limit $a\to\infty$, $x=\ell/a$, of the family above, since $e^{-t/a}\to1$ uniformly on $[-\ell,0]$. Along this limit $A,Z,M_1,M_2$ converge, so the left side of \eqref{eq:expansion} converges to its plateau value. Every $B_i$ has nonnegative rates and is therefore nondecreasing, so $G$ is nondecreasing and the left side is at least $G(u+v)\ge G(y/5)>0$ throughout; the limit keeps this bound. Hence the plateau case is also strict, and only the constant density (both pieces flat) gives equality.
+
+\section{Unbounded supports}\label{sec:unbounded}
+
+This section removes the compact-support assumption by truncation.
+
+A log-concave density has exponentially decaying tails, so $\int f^q<\infty$ for every $q>0$ and all moments are finite. Let $f$ be nonincreasing and log-concave on $[0,\infty)$ (by Section~\ref{sec:rearr} this is enough), and for $R>0$ put
+\[
+p_R=\int_0^Rf,\qquad f_R=p_R^{-1}f\,\mathbf 1_{[0,R]} .
+\]
+Each $f_R$ is log-concave with compact support, so it satisfies \eqref{eq:critical}. Dominated convergence gives $\Var(f_R)\to\Var(f)$ and $\int f_R^{3/5}\to\int f^{3/5}$, so \eqref{eq:critical} holds for $f$. This completes the proof of inequality \eqref{eq:main}.
+
+\section{Equality cases}\label{sec:equality}
+
+This section shows that only uniform densities attain equality. The difficulty is that truncation proves the inequality but loses strictness, so we first show that an equality case must have bounded support. Throughout, $0<q<1$ and $F_q=h_q-\frac12\log\Var$.
+
+\begin{lemma}[tail trimming]\label{lem:trim}
+If $f$ is a nonincreasing log-concave density on $[0,\infty)$ with unbounded support, then $F_q(f_R)<F_q(f)$ for all sufficiently large $R$.
+\end{lemma}
+
+\begin{proof}
+Put $I=\int f^q$, $\eta_R=I^{-1}\int_R^\infty f^q$ and $\varepsilon_R=\int_R^\infty f$. Normalising gives
+\begin{equation}\label{eq:trimdiff}
+h_q(f_R)-h_q(f)=\frac{\log(1-\eta_R)-q\log(1-\varepsilon_R)}{1-q}.
+\end{equation}
+Exponential tail decay gives $\sup_{x\ge R}(1+x^2)f(x)^{1-q}\to0$, and therefore
+\[
+\int_R^\infty(1+x^2)f(x)\,dx\le\sup_{x\ge R}(1+x^2)f(x)^{1-q}\int_R^\infty f^q=o(\eta_R).
+\]
+In particular $\varepsilon_R=o(\eta_R)$. The first two moments of $f_R$ differ from those of $f$ by $O(\int_R^\infty(1+x^2)f)$, so $\Var(f_R)-\Var(f)=o(\eta_R)$, and, as $\Var f>0$, $\log\Var(f_R)-\log\Var(f)=o(\eta_R)$. Expanding the logarithms in \eqref{eq:trimdiff},
+\[
+F_q(f_R)-F_q(f)=-\frac{\eta_R}{1-q}+o(\eta_R)<0
+\]
+for large $R$, because $\eta_R>0$ for every $R$.
+\end{proof}
+
+Now let $f$ attain equality in \eqref{eq:critical}, that is $F_{3/5}(f)=\frac12\log12$. Since $f^\downarrow$ has the same entropy and at least the same variance, $F_{3/5}(f^\downarrow)\le F_{3/5}(f)=\frac12\log12$; combined with the inequality already proved for $f^\downarrow$, this forces $\Var(f^\downarrow)=\Var(f)$ and $f^\downarrow$ is itself an equality case. If $f^\downarrow$ had unbounded support, Lemma~\ref{lem:trim} would give a compactly supported log-concave $f^\downarrow_R$ with $F_{3/5}(f^\downarrow_R)<\frac12\log12$, contradicting \eqref{eq:critical}. So $f^\downarrow$, and hence $f$, has bounded support $K$.
+
+On $K$, $f$ minimises $J_{3/5}$ among log-concave densities supported in $K$ with the same first two moments: any such density $g$ satisfies $J_{3/5}(g)\ge(12\Var g)^{1/5}=J_{3/5}(f)$ by \eqref{eq:critical}. Section~\ref{sec:reduction} therefore shows that $f$ is two-piece log-affine, and so is $f^\downarrow$. By the strictness statement of Section~\ref{sec:certificate}, the nonincreasing two-piece equality case $f^\downarrow$ is constant on its support. Equimeasurability then makes $f$ constant almost everywhere on its support, which is an interval by log-concavity. So $f$ is uniform.
+
+For $0<q<3/5$, equality in \eqref{eq:main} forces equality in $h_q\ge h_{3/5}$ and in \eqref{eq:critical}, so again $f$ is uniform. At $q=0$ the same argument applies, with infinite support giving an infinite left side.
+
+\section{Sharpness: exponential tilts of a uniform density}\label{sec:sharp}
+
+This section proves that the order $3/5$ cannot be increased, by expanding $F_q$ along exponential tilts of the uniform density.
+
+For $t\neq0$ let
+\[
+f_t(x)=\frac{t\,e^{-tx}}{1-e^{-t}}\mathbf 1_{[0,1]}(x),
+\]
+and $f_0=\mathbf 1_{[0,1]}$. By scale invariance, $f_t$ is the same as the exponential density truncated at $t$, up to scaling. Reflection $x\mapsto1-x$ sends $t$ to $-t$, so $\mathcal F_q(t)=F_q(f_t)$ is even and analytic near $0$. Its variance is
+\[
+\Var(f_t)=\frac1{t^2}-\frac{e^t}{(e^t-1)^2}=\frac1{12}-\frac{t^2}{240}+\frac{t^4}{6048}-\frac{t^6}{172800}+O(t^8),
+\]
+and, using $\log\frac{1-e^{-t}}t=-\frac t2+\frac{t^2}{24}-\frac{t^4}{2880}+\frac{t^6}{181440}+O(t^8)$ in $\int f_t^q=\bigl(\tfrac{t}{1-e^{-t}}\bigr)^q\frac{1-e^{-qt}}{qt}$, one obtains
+\begin{equation}\label{eq:tiltseries}
+\begin{aligned}
+\mathcal F_q(t)={}&\frac12\log12+\frac{3-5q}{120}t^2+\frac{35q^3+35q^2+35q-37}{100800}t^4\\
+&+\Bigl\{\frac1{168000}-\frac{q(1+q+q^2+q^3+q^4)}{181440}\Bigr\}t^6+O(t^8).
+\end{aligned}
+\end{equation}
+The $t^2$ coefficient is the difference of the two second-order effects described in the introduction: $h_q(f_t)=-\frac{q}{24}t^2+O(t^4)$ and $\frac12\log\Var(f_t)=\frac12\log\frac1{12}-\frac{t^2}{40}+O(t^4)$. At the critical order,
+\begin{equation}\label{eq:critseries}
+\mathcal F_{3/5}(t)=\frac12\log12+\frac{13}{315000}t^4-\frac{79}{47250000}t^6+O(t^8).
+\end{equation}
+For every fixed $q>3/5$ the coefficient of $t^2$ is negative, so $\mathcal F_q(t)<\frac12\log12$ for all small $t\ne0$: arbitrarily small tilts violate \eqref{eq:main}. The coefficients extend continuously to $q=1$; at the Shannon order the $t^2$ coefficient is $-1/60$. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{The truncated-exponential branch near the critical order}\label{sec:branch}
+
+This section follows the best tilt $t$ as $q$ moves just above $3/5$. It concerns only the one-parameter family $f_t$; whether this family contains the global minimiser is the subject of Section~\ref{sec:supercritical}.
+
+Let $\delta=q-3/5$. For sufficiently small $\delta>0$ there is a unique minimiser $t_*(q)>0$ of $\mathcal F_q$ over $t\ge0$, and
+\begin{equation}\label{eq:tstar}
+t_*(q)^2=\frac{13125}{26}\,\delta+\frac{54665625}{35152}\,\delta^2+O(\delta^3),
+\end{equation}
+\begin{equation}\label{eq:Fstar}
+\mathcal F_q(t_*(q))=\frac12\log12-\frac{4375}{416}\,\delta^2+\frac{10565625}{140608}\,\delta^3+O(\delta^4).
+\end{equation}
+
+\emph{Local analysis.} Put $s=t^2$ and consider the analytic function $\Phi(s,\delta)=\mathcal F_{3/5+\delta}(\sqrt s)$. By \eqref{eq:tiltseries}, $\partial_s\Phi(0,\delta)=-\delta/24$ and $\partial_s^2\Phi(0,0)=2\cdot\frac{13}{315000}>0$. The implicit-function theorem gives a unique analytic solution $s_*(\delta)$ of $\partial_s\Phi=0$ near the origin, positive for $\delta>0$, and $\partial_s^2\Phi>0$ there, so it is the unique minimum of $\Phi(\cdot,\delta)$ on a fixed neighbourhood $[0,s_0]$. Matching coefficients, using also the $t^8$ coefficient of $\mathcal F_q$, namely $\bigl(5775(q+q^2+\dots+q^7)-5921\bigr)/55883520000$, gives \eqref{eq:tstar} and \eqref{eq:Fstar}.
+
+\emph{Globality within the family.} By Theorem~\ref{thm:main}, $\mathcal F_{3/5}(t)>\frac12\log12$ for every $t>0$. As $t\to\infty$, $\mathcal F_q(t)\to\log q/(q-1)$, the value of the one-sided exponential; at $q=3/5$ this limit exceeds $\frac12\log12$ by about $0.0346$. The convergence is uniform for $q$ in a compact subinterval of $(0,1)$, because in the explicit formula
+\[
+\mathcal F_q(t)=\frac{q\log\frac{t}{1-e^{-t}}+\log\frac{1-e^{-qt}}{qt}}{1-q}-\frac12\log\Bigl(\frac1{t^2}-\frac{e^t}{(e^t-1)^2}\Bigr)
+\]
+the terms $e^{-t}$, $e^{-qt}$ and $t^2e^{-t}$ that separate the entropy part from $\log q/(q-1)-\log t$ and the variance part from $+\log t$ tend to zero uniformly in such $q$. Hence there are $T$ and $\gamma>0$ such that $\mathcal F_q(t)\ge\frac12\log12+\gamma$ for $t\ge T$ and all $q$ near $3/5$; and by compactness and continuity, for each $t_0>0$ there is $\gamma'>0$ with $\mathcal F_q(t)\ge\frac12\log12+\gamma'$ on $[t_0,T]$ for $q$ near $3/5$. Since $\mathcal F_q(t_*(q))<\frac12\log12$, every minimiser over $t\ge0$ lies in $[0,t_0)$ for $q$ close enough to $3/5$, where the local analysis applies. So $t_*(q)$ is the unique minimiser over the whole family.
+
+\section{Minimisers at every order below one}\label{sec:structure}
+
+This section proves that minimisers exist for every $0<q<1$ and describes their shape, shows that the uniform density is a ``corner'' of the problem, and records what follows for the sharp constant. Recall $F_q=h_q-\frac12\log\Var$ and $c(q)=\inf F_q$ over all log-concave densities.
+
+\begin{theorem}[existence and structure below order one]\label{thm:structure}
+Fix $0<q<1$. The infimum $c(q)$ is attained. Every minimiser, after an affine change of variable and possibly a reflection, is a nonincreasing density with compact interval support whose potential is the maximum of at most two affine functions. Every minimiser that is not uniform is strictly decreasing on its support (after reflection): it has no initial plateau.
+\end{theorem}
+
+The proof occupies Sections~\ref{ssec:attain}--\ref{ssec:plateau}.
+
+\subsection{Attainment}\label{ssec:attain}
+By affine invariance we may minimise over log-concave densities with mean $0$ and variance $1$. Let $f$ be such a density and $S(x)=\int_x^\infty f$. Chebyshev's inequality gives $S(2)\le\frac14$ and $S(-2)\ge\frac34$. The survival function of a log-concave density is log-concave: for each $t\ge0$ the ratio $f(x+t)/f(x)$ is nonincreasing in $x$, so $S(x)/f(x)=\int_0^\infty f(x+t)/f(x)\,dt$ is nonincreasing, the hazard $f/S$ is nondecreasing, and $(\log S)'=-f/S$ is nonincreasing. Concavity of $\log S$ on $[-2,\infty)$ then gives, for $x\ge2$,
+\begin{equation}\label{eq:survival}
+S(x)\le\frac14\exp\Bigl[-\frac{\log3}{4}(x-2)\Bigr],
+\end{equation}
+which is immediate if $S(2)=0$. Reflection gives the same bound for the left tail.
+
+Every mode lies in $(-8,8)$. If a mode were at least $8$, $f$ would be nondecreasing on $[-2,8]$; since $\int_{-2}^2f\ge\frac34$, this would give $f(2)\ge\frac3{16}$ and $\int_2^8f\ge\frac{18}{16}>1$. Consequently, for $x\ge9$, monotonicity gives $f(x)\le\int_{x-1}^xf\le S(x-1)$. Combining this with \eqref{eq:Mbound} and \eqref{eq:survival} gives the common envelope
+\begin{equation}\label{eq:envelope}
+f(x)\le
+\begin{cases}
+\sqrt2,& |x|\le9,\\
+\frac14\exp\bigl[-\frac{\log3}{4}(|x|-3)\bigr],&|x|>9.
+\end{cases}
+\end{equation}
+The envelope, its $q$-th power and its products with polynomials are integrable. The densities have uniformly bounded total variation; Helly selection on growing intervals and a diagonal subsequence give almost-everywhere convergence along a minimising sequence, and dominated convergence with \eqref{eq:envelope} preserves mass, mean, variance and $\int f^q$. Log-concavity passes to the limit. So the infimum is attained. (It is finite: $f^q\ge\|f\|_\infty^{q-1}f$ and $\|f\|_\infty\le\sqrt2$ give $J_q(f)\ge2^{(q-1)/2}$, hence $h_q(f)\ge-\frac12\log2$.)
+
+\subsection{Compact support and monotonicity}
+Let $f$ be a minimiser with mean $0$ and variance $1$, and $g=f^\downarrow$. Rearrangement keeps $h_q$ and gives $\Var(g)\ge1$, so $F_q(g)\le F_q(f)$; minimality forces $\Var(g)=\Var(f)=1$ and makes $g$ a minimiser too. If $g$ had unbounded support, Lemma~\ref{lem:trim} would produce a density with smaller $F_q$; hence $g$, and so $f$, has bounded support.
+
+Equality $\Var(g)=\Var(f)$ means $\Cov_\theta(\alpha,\beta)=0$ in Section~\ref{sec:rearr}. Write the covariance as $\frac12\iint(\alpha(s)-\alpha(s'))(\beta(s)-\beta(s'))\,d\theta(s)\,d\theta(s')$; every integrand is $\le0$. Suppose neither $\alpha$ nor $\beta$ is constant $\theta$-almost everywhere. Then there are levels $s_1<s_2$ with $\alpha(s_1)<\alpha(s_2)$ and levels $s_3<s_4$ with $\beta(s_3)>\beta(s_4)$, which we may take to be points of $\theta$-density; with $s=\min(s_1,s_3)$ and $s'=\max(s_2,s_4)$, both differences are strict on sets of positive $\theta\otimes\theta$-measure near $(s,s')$ by monotonicity, and the double integral is strictly negative. (Every level below the maximum has a superlevel interval of positive length, so $\theta$ charges every such interval of levels.) Hence $\alpha$ or $\beta$ is constant $\theta$-almost everywhere: all superlevel intervals share their left endpoint or their right endpoint, so $f$ is monotone.
+
+Finally, $f$ minimises $J_q$ among log-concave densities supported in its support with its own first two moments (any competitor with smaller $J_q$ would have smaller $F_q$), so the four-direction argument of Section~\ref{sec:reduction} shows that its potential has at most two affine pieces.
+
+\subsection{No initial plateau}\label{ssec:plateau}
+\begin{lemma}\label{lem:plateau}
+Let $0<q<1$. A minimiser of $F_q$ cannot be constant on an initial interval $[b_0,\tau]$ and strictly log-affine decreasing on $[\tau,b_1]$, with $b_0<\tau<b_1$.
+\end{lemma}
+
+\begin{proof}
+For any density $f=e^{-V}$ supported on $[b_0,b_1]$ (minimality is used only afterwards) and a bounded function $\phi$ on $[b_0,b_1]$, differentiating $F_q$ along $e^{-V-\varepsilon\phi}/\int e^{-V-\varepsilon\phi}$ at $\varepsilon=0$ gives
+\begin{equation}\label{eq:firstvar}
+\frac{d}{d\varepsilon}\Big|_{\varepsilon=0}F_q=\int f\,W\,\phi,\qquad
+W(x)=\frac{q}{1-q}\Bigl(1-\frac{f(x)^{q-1}}{J}\Bigr)+\frac12\Bigl(\frac{(x-\mu)^2}{\sigma^2}-1\Bigr),
+\end{equation}
+where $J=\int f^q$, $\mu$ is the mean and $\sigma^2$ the variance of $f$. Note $\int fW=0$. Suppose $f\propto\exp[-b(x-\tau)_+]$ on $[b_0,b_1]$ with $b>0$. The three-parameter family $\exp[-sx-d(x-t)_+]$ on $[b_0,b_1]$ is log-concave near $(s,d,t)=(0,b,\tau)$ for both signs of each variation, since $d>0$. Stationarity in $t$, $d$ and $s$ gives
+\[
+\int_\tau^{b_1}fW=0,\qquad\int_\tau^{b_1}(x-\tau)fW=0,\qquad\int_{b_0}^{b_1}xfW=0,
+\]
+and together with $\int fW=0$ these give $\int_{b_0}^\tau fW=\int_{b_0}^\tau xfW=0$. On the plateau $f$ is constant, so $W(x)=C+(x-\mu)^2/(2\sigma^2)$ there. If $U$ is uniform on $[b_0,\tau]$ with mean $m$, the two identities say $\Cov(U,W(U))=0$, while
+\[
+\Cov(U,W(U))=\frac1{2\sigma^2}\Cov\bigl(U,(U-\mu)^2\bigr)=\frac{m-\mu}{\sigma^2}\Var(U),
+\]
+using that the third central moment of $U$ vanishes. Hence $\mu=m$. But $f$ puts positive mass on $(\tau,b_1)$, where every point exceeds $\tau>m$, while its conditional mean on the plateau is $m$; so $\mu>m$, a contradiction.
+\end{proof}
+Together with the previous subsections this proves Theorem~\ref{thm:structure}.
+
+\subsection{The uniform density is a corner}
+The next result explains why the threshold is decided by exponential tilts alone.
+
+\begin{proposition}\label{prop:corner}
+Let $0<q<1$, let $f_0=\mathbf 1_{[0,1]}$, and let $\phi$ be a Lipschitz convex function on $[0,1]$, so that $f_\varepsilon\propto e^{-\varepsilon\phi}\mathbf 1_{[0,1]}$ is log-concave for $\varepsilon\ge0$. Write $\phi(x)=\phi(0)+\phi'(0^+)\,x+\int_{(0,1)}(x-\tau)_+\,\nu(d\tau)$ with $\nu=\phi''$ a finite nonnegative measure on $(0,1)$. Then
+\[
+\frac{d}{d\varepsilon}\Big|_{\varepsilon=0^+}F_q(f_\varepsilon)=6\Cov_U\bigl((U-\tfrac12)^2,\phi(U)\bigr)=\frac12\int_{(0,1)}\tau^2(1-\tau)^2\,\nu(d\tau),
+\]
+where $U$ is uniform on $[0,1]$. This is independent of $q$, nonnegative, and zero exactly when $\phi$ is affine, that is when $f_\varepsilon$ is an exponential tilt.
+\end{proposition}
+
+\begin{proof}
+For $f=f_0$ we have $f^{q-1}=J=1$, so the first term of $W$ in \eqref{eq:firstvar} vanishes and $W(x)=\frac12(12(x-\frac12)^2-1)$. Thus the derivative is $\int_0^1W\phi=6\Cov_U((U-\frac12)^2,\phi(U))$. Affine $\phi$ contribute zero, by symmetry. For a hinge, a direct computation gives
+\[
+\Cov_U\bigl((U-\tfrac12)^2,(U-\tau)_+\bigr)=\int_\tau^1(x-\tau)(x-\tfrac12)^2dx-\frac1{12}\int_\tau^1(x-\tau)\,dx=\frac{\tau^2(1-\tau)^2}{12}.
+\]
+Since $\phi$ is Lipschitz, $\nu$ has finite mass, the representation holds, and Fubini's theorem gives the formula. The integrand is positive on $(0,1)$, so the derivative vanishes iff $\nu=0$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:corner} says that the uniform density is a corner of the constrained problem: every perturbation $e^{-\varepsilon\phi}$ on the same interval with $\phi$ convex, Lipschitz and not affine increases $F_q$ at a positive linear rate, for every order; perturbations that change the support are not covered. Only the one direction in which the first derivative vanishes, the exponential tilt, is decided at second order, and by \eqref{eq:tiltseries} its second derivative changes sign exactly at $q=3/5$. This is the mechanism behind the threshold. It also suggests that, just above $3/5$, minimisers leave the uniform density along tilts, that is through truncated exponentials. The proposition is a first-order statement at the uniform density and does not by itself exclude kinked minimisers at a finite distance from it.
+\end{remark}
+
+\subsection{The sharp constant}
+\begin{corollary}\label{cor:constant}
+The function $c(q)=\inf F_q$ satisfies:
+\begin{enumerate}
+\item $c(q)=\frac12\log12$ for $0<q\le3/5$, attained only by uniform densities;
+\item $c$ is strictly decreasing on $[3/5,1]$, where $c(1)=1$ is the Shannon value of \cite{MNR};
+\item for $3/5<q<1$,
+\[
+1<c(q)<\min\Bigl\{\tfrac12\log12,\ \frac{\log q}{q-1}\Bigr\},
+\]
+and $c(q)\le\min_{t>0}\mathcal F_q(t)$;
+\item $c(q)\to1$ as $q\to1^-$, the Shannon value of \cite{MNR}.
+\end{enumerate}
+Equivalently, the sharp constant $C_q$ in $N_q(X)=e^{2h_q(X)}\ge C_q\Var(X)$ equals $12$ for $q\le3/5$, decreases strictly on $[3/5,1]$ (with $C_1=e^2$), lies strictly between $e^2$ and $\min\{12,q^{2/(q-1)}\}$ for $3/5<q<1$, and tends to $e^2$ as $q\to1$.
+\end{corollary}
+
+\begin{proof}
+(1) is Theorem~\ref{thm:main}. For (2), let $3/5\le q<q'<1$. If $q=3/5$, then $c(q')<\frac12\log12=c(3/5)$ by \eqref{eq:tiltseries}. If $q>3/5$, let $f$ be a minimiser for $q$ (Theorem~\ref{thm:structure}); it is not uniform, since $c(q)<\frac12\log12$. For a density that is not constant on its support, $q\mapsto h_q(f)$ is strictly decreasing, so $c(q')\le F_{q'}(f)<F_q(f)=c(q)$. The case $q'=1$ follows from $c(1)=1$ \cite[Theorem 1.1]{MNR} and the lower bound in (3). For (3), the upper bounds come from the uniform density, the exponential density $e^{-x}\mathbf 1_{x\ge0}$ (which has $F_q=\log q/(q-1)$) and the family $f_t$; the inequality $c(q)<\frac12\log12$ is strict by \eqref{eq:tiltseries}. The upper bound $\log q/(q-1)$ is strict because Lemma~\ref{lem:trim} applied to the exponential density gives a truncated exponential with smaller $F_q$. For the lower bound, let $f$ be a minimiser; then $h_q(f)\ge h(f)$ with equality only if $f$ is uniform on its support, and $h(f)\ge\frac12\log\Var(f)+1$ by \cite[Theorem 1.1]{MNR}. If $f$ is uniform, $c(q)=\frac12\log12>1$; otherwise $c(q)=F_q(f)>F_1(f)\ge1$. Finally (4) follows from $1<c(q)<\log q/(q-1)\to1$.
+\end{proof}
+
+\section{The supercritical interval: evidence and a conjecture}\label{sec:supercritical}
+
+This section reports a numerical study of the open range $3/5<q<1$ and states the conjecture it supports. Nothing in this section is used in the proofs above.
+
+By Theorem~\ref{thm:structure}, after an affine change of variable every minimiser is a density on $[0,1]$ proportional to $e^{-V}$ with
+\[
+V(x)=s\,x+k\,(x-\tau)_+,\qquad s>0,\ k\ge0,\ 0<\tau<1 .
+\]
+The case $k=0$ is the truncated-exponential family $f_s$ of Section~\ref{sec:sharp}. For each order $q$ in a grid, the accompanying program \texttt{explore\_supercritical.py} minimises $F_q$ over $k=0$ by a grid search followed by Newton's method, and then runs a seeded multistart Nelder--Mead search over the full three-parameter family with $0<s,k<400$. All quantities have closed forms and are evaluated with 60-digit arithmetic. The results are in Table~\ref{tab:super}.
+
+\begin{table}[h]
+\centering
+\caption{Numerical minimisation of $F_q$ over the reduced family. Column $t_*$ is the optimal truncation of the exponential (the slope $s$ at $k=0$); $C_q=e^{2c(q)}$ is the corresponding conjectured sharp constant; the next column is the gain over the untruncated exponential; the last column is the value of $F_q(s,k,\tau)-\min_{k=0}F_q$ at the best point found by the search over all $(s,k,\tau)$. At every such point the kink is degenerate ($k$ negligible, or $\tau$ at an end of the support), so this column shows that the search returned to the truncated-exponential family; it does not measure how much worse genuinely kinked densities are. Values are numerical, not certified.}\label{tab:super}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$q$ & $t_*(q)$ & $\min_{t}\mathcal F_q(t)$ & $C_q$ & $\frac{\log q}{q-1}-\min_t\mathcal F_q(t)$ & excess at best point found\\
+\midrule
+$0.61$ & $2.2826$ & $1.2414734858$ & $11.9765$ & $0.02595$ & $8.84\times10^{-38}$\\
+$0.62$ & $3.2824$ & $1.2387971693$ & $11.9126$ & $0.01919$ & $2.02\times10^{-37}$\\
+$0.65$ & $5.4886$ & $1.2237876929$ & $11.5603$ & $0.007021$ & $3.12\times10^{-33}$\\
+$0.7$ & $8.7347$ & $1.1880917317$ & $10.7637$ & $0.0008247$ & $1.50\times10^{-35}$\\
+$0.75$ & $12.5664$ & $1.1506913680$ & $9.9880$ & $3.692\times10^{-5}$ & $7.32\times10^{-35}$\\
+$0.8$ & $18.1277$ & $1.1157174963$ & $9.3132$ & $2.603\times10^{-7}$ & $2.50\times10^{-38}$\\
+$0.85$ & $27.7127$ & $1.0834595300$ & $8.7313$ & $3.332\times10^{-11}$ & $1.56\times10^{-40}$\\
+$0.9$ & $48.3038$ & $1.0536051566$ & $8.2253$ & $8.094\times10^{-20}$ & $6.41\times10^{-49}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In every case the best kinked density found is no better than the best truncated exponential (the excess is nonnegative and below $10^{-32}$); the search ends either with $k$ negligibly small or with the kink pushed to an end of the support, where it has no effect. Near $q=3/5$ the optimal truncation agrees with \eqref{eq:tstar}: for example \eqref{eq:tstar} predicts $t_*(0.61)^2\approx5.20$ and $t_*(0.62)^2\approx10.72$ to second order. As $q\to1$ the optimal truncation point $t_*(q)$ grows quickly and the gain over the exponential density becomes extremely small (below $10^{-19}$ at $q=0.9$). Heuristically, truncating the exponential at $t$ lowers the entropy term by about $e^{-qt}/(1-q)$ (the leading term in Lemma~\ref{lem:trim}) while lowering the variance, which raises $F_q$, by a quantity of order $t^2e^{-t}$. The first effect dominates for large $t$, and the two balance at a truncation point that tends to infinity as $q\to1$.
+
+\begin{conjecture}\label{conj:trunc}
+For every $3/5<q<1$, the minimisers of $F_q$ among log-concave densities on $\mathbb R$ are exactly the affine images of a truncated exponential $f_{t_*(q)}$, where $t_*(q)\in(0,\infty)$ minimises $\mathcal F_q$. Consequently $c(q)=\min_{t>0}\mathcal F_q(t)$.
+\end{conjecture}
+
+The conjecture is consistent with every proved fact: Theorem~\ref{thm:structure} (compact, monotone, at most one kink, no plateau), Proposition~\ref{prop:corner} (the uniform density is left along the tilt direction), Corollary~\ref{cor:constant}, and the Shannon limit, where the minimiser becomes the untruncated exponential \cite{MNR}. Proving it requires excluding a kink in the two-piece family; we were unable to do this with first- and second-variation arguments.
+
+\section{Consequences}\label{sec:consequences}
+
+This section derives two consequences of Theorem~\ref{thm:main}: a two-sided entropy-power bound and an equivalent inequality for quantile functions.
+
+\subsection{A reverse entropy-power inequality at order three fifths}
+Write $N_q(X)=\exp(2h_q(X))$, without the factor $2\pi e$; at $q=3/5$, $N_{3/5}(X)=(\int f^{3/5})^5$. For every density with variance $\sigma^2>0$ and mean $\mu$, H\"older's inequality with exponents $5/3$ and $5/2$ and the weight $w(x)=1+(x-\mu)^2/(2\sigma^2)$ gives
+\[
+\int f^{3/5}=\int(fw)^{3/5}w^{-3/5}\le\Bigl(\int fw\Bigr)^{3/5}\Bigl(\int w^{-3/2}\Bigr)^{2/5}=\Bigl(\frac32\Bigr)^{3/5}(2\sqrt2\,\sigma)^{2/5},
+\]
+so $N_{3/5}(X)\le27\sigma^2$, with equality for the rescaled Student density with four degrees of freedom, $f(x)=\frac{3}{4\sqrt2\,\sigma}\bigl(1+\frac{(x-\mu)^2}{2\sigma^2}\bigr)^{-5/2}$. This upper bound is the maximum-entropy property of generalised Gaussians under a variance constraint, due to Lutwak, Yang and Zhang and recalled in \cite[Section 5.1]{MNT}. The variance-addition argument below is that of \cite[Corollary 18]{MNT}, which gives the resulting inequality for two uncorrelated symmetric log-concave summands; at $q=3/5$ its constant is the same $9/4$. Combined with Theorem~\ref{thm:main}, for every log-concave $X$,
+\[
+12\Var(X)\le N_{3/5}(X)\le27\Var(X).
+\]
+If $X_1,\dots,X_m$ are pairwise uncorrelated, each with a log-concave density, and their sum has a density (independence suffices), then $\Var(\sum X_i)=\sum\Var(X_i)$ gives
+\[
+N_{3/5}\Bigl(\sum_{i=1}^mX_i\Bigr)\le\frac94\sum_{i=1}^mN_{3/5}(X_i).
+\]
+The new point is only that the summands need not be symmetric. The constant $9/4$ is not claimed to be optimal for sums, and the sum need not be log-concave.
+
+\subsection{An equivalent quantile inequality}
+Let $Q$ be the quantile function of a log-concave density $f$, and $\bar Q=\int_0^1Q(u)\,du$. The quantile density $I(u)=f(Q(u))=1/Q'(u)$ is positive and concave on $(0,1)$; for smooth $f$ this follows from $I'(u)=(\log f)'(Q(u))$, and approximation gives the general case. Changing variables $x=Q(u)$ in $\int f^{3/5}$ shows that \eqref{eq:critical} is equivalent to
+\[
+\int_0^1\bigl(Q(u)-\bar Q\bigr)^2\,du\le\frac1{12}\Bigl(\int_0^1Q'(u)^{2/5}\,du\Bigr)^5
+\]
+for every increasing $Q$ with $1/Q'$ concave, with equality exactly when $Q$ is affine. The concavity constraint is essential: the inequality is not claimed for arbitrary increasing $Q$.
+
+\section{Open problems}\label{sec:open}
+
+This section lists what remains.
+\begin{enumerate}
+\item \emph{The supercritical interval.} Prove Conjecture~\ref{conj:trunc}, that is, exclude a kink in the minimisers of Theorem~\ref{thm:structure} for $3/5<q<1$. A first step would be a local version: for $q\in(3/5,3/5+\delta_0)$ the minimiser is $f_{t_*(q)}$. Proposition~\ref{prop:corner} gives the first-order picture at the uniform density; a uniform quantitative version, valid as the kink approaches an endpoint, is what is missing.
+\item \emph{Certified values.} At rational orders such as $q=2/3$ or $4/5$ the two-piece objective is again an exponential polynomial after clearing denominators. Interval or integer certificates of the kind used here may decide the minimiser at individual orders.
+\item \emph{Stability.} Expansion \eqref{eq:critseries} and the leading term $\frac{1096875}{28}t^9$ of $G$ suggest quantitative stability of \eqref{eq:critical} near uniform densities, with a deficit of order $t^4$ along tilts and of first order along curved perturbations (Proposition~\ref{prop:corner}). A global stability theorem is open.
+\item \emph{Other classes.} The same second-order computation gives candidate thresholds for $s$-concave densities, for discrete log-concave laws, and for uniform measures on convex bodies in higher dimensions. Whether the second-order prediction is again globally exact is open.
+\end{enumerate}
+
+\section*{Reproducibility}
+The certificate and all exact constants can be checked with the accompanying programs; exact outputs are supplied. \texttt{verify\_certificate.py} (standard library only) rebuilds \eqref{eq:expansion}, checks the annihilators and computes all 504 data and the strictness identities; \texttt{audit\_sympy.py} (SymPy) derives \eqref{eq:moments} by integration, checks \eqref{eq:reduced}, compares the 157 terms of Appendix~\ref{app:terms} and recomputes the data by a Laplace-transform solve; \texttt{check\_tables.py} compares the printed tables of Appendix~\ref{app:data} with the data; \texttt{check\_series.py} (SymPy) checks \eqref{eq:tiltseries}--\eqref{eq:Fstar}, the large-$t$ limit, Proposition~\ref{prop:corner} and the constants of Section~\ref{sec:consequences}. These four programs use exact arithmetic only and fail with a nonzero exit status if any check fails. \texttt{explore\_supercritical.py} produces Table~\ref{tab:super}; it is numerical and is not part of any proof.
+
+\section*{AI use}
+The research, the proofs, the programs and the text of this paper were produced with substantial assistance from AI systems, under human direction. All computations reported here were rerun from the supplied programs. The paper has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{BN} M.~Bia\l{}obrzeski and P.~Nayar. R\'enyi entropy and variance comparison for symmetric log-concave random variables. \emph{IEEE Transactions on Information Theory} 69(6):3431--3438, 2023. \url{https://doi.org/10.1109/TIT.2023.3243956}. Preprint: arXiv:2108.10100.
+\bibitem{BM} S.~Bobkov and M.~Madiman. The entropy per coordinate of a random vector is highly constrained under convexity conditions. \emph{IEEE Transactions on Information Theory} 57(8):4940--4954, 2011. \url{https://doi.org/10.1109/TIT.2011.2158475}.
+\bibitem{MNT} M.~Madiman, P.~Nayar and T.~Tkocz. Sharp moment-entropy inequalities and capacity bounds for symmetric log-concave distributions. \emph{IEEE Transactions on Information Theory} 67(1):81--94, 2021. \url{https://doi.org/10.1109/TIT.2020.3032371}. Preprint: arXiv:1811.00345.
+\bibitem{MNR} J.~Melbourne, P.~Nayar and C.~Roberto. Minimum entropy of a log-concave variable with fixed variance. \emph{Probability Theory and Related Fields} 194(3--4):2173--2191, 2026 (online 2025). \url{https://doi.org/10.1007/s00440-025-01431-3}. Preprint: arXiv:2309.01840.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Complete certificate data}\label{app:data}
+
+This appendix lists every datum of the certificate in Section~\ref{sec:certificate}. The common node list in the first variable is
+\[
+\boldsymbol r=(0,3,5,5,5,6,9,10,10,10,12,15).
+\]
+For $P_k=C_k$ in \eqref{eq:expansion}, let
+\[
+b^{(k)}_{ij}=\Bigl[\prod_{p<i}(\partial_u-r_p)\prod_{\ell<j}(\partial_v-s^{(k)}_\ell)P_k\Bigr](0,0),
+\]
+with the second-variable node lists $s^{(k)}$ of Section~\ref{sec:certificate}. For $P_0=G(u+v)$ and $P_5=e^{15v}G(u)$ it suffices to give the one-variable data of $G$,
+\[
+(b_0,\dots,b_{11})=364500000\,(0,0,0,0,0,0,0,0,0,39,468,2090).
+\]
+The remaining four matrices follow. A common positive divisor is removed from each matrix, columns are split into blocks, and omitted rows are zero.
+\input{certificate_tables.tex}
+
+\section{The coefficients of identity (8)}\label{app:terms}
+
+This appendix lists the 157 terms of the coefficients $C_0,\dots,C_5$ in identity \eqref{eq:expansion}, so that every certificate datum can be checked by hand. Each term $d\,u^iv^je^{ru+sv}$ is written with its integer coefficient.
+\input{term_table.tex}
+
+\end{document}

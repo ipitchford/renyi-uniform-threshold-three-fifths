@@ -1,0 +1,5 @@
+P_1: divisor 91125000; 121 printed entries agree; unprinted entries are zero
+P_2: divisor 182250000; 90 printed entries agree; unprinted entries are zero
+P_3: divisor 91125000; 54 printed entries agree; unprinted entries are zero
+P_4: divisor 182250000; 24 printed entries agree; unprinted entries are zero
+PASS: 289 printed entries of P_1..P_4 equal certificate.json; P_0 and P_5 are given through G.

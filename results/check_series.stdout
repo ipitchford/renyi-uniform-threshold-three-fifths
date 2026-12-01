@@ -1,0 +1,10 @@
+(13) t^2: -(5*q - 3)/120 | t^4: (35*q**3 + 35*q**2 + 35*q - 37)/100800 | t^6: -(25*q**5 + 25*q**4 + 25*q**3 + 25*q**2 + 25*q - 27)/4536000
+     t^8: (5775*q**7 + 5775*q**6 + 5775*q**5 + 5775*q**4 + 5775*q**3 + 5775*q**2 + 5775*q - 5921)/55883520000
+(14) at q=3/5: t^4 coefficient 13/315000, t^6 coefficient -79/47250000
+     at q=1 (Shannon limit of the formula): t^2 coefficient -1/60
+(15) t*^2 = 13125/26 delta + 54665625/35152 delta^2 + O(delta^3)
+(16) F_q(t*) - log(12)/2 = 10565625*delta**3/140608 - 4375*delta**2/416 + O(delta^4)
+     limit t->oo equals log q/(q-1) (checked at q=3/5 and 4/5); at q=3/5 it exceeds log(12)/2 by 0.034610734
+(Prop 6) derivative of F_q at the uniform density: direction x -> 0; direction (x-tau)_+ -> tau**2*(tau - 1)**2/2
+(10.1) N_{3/5} <= 27 Var, attained by the Student density; 27/12 = 9/4
+PASS: all expansions and constants agree with the paper.

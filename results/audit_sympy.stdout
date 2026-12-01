@@ -1,0 +1,12 @@
+(i)   formula (6): Z, A, M1, M2 match symbolic integration exactly
+(ii)  reduction (7): Z^3[(int f^(3/5))^5 - 12 Var f] = A^5 - 12Z^2M2 + 12ZM1^2 exactly
+(iii) expansion (8): 157 exact terms, equal to exponential_terms.json
+(iv)  C_0: 12 x 12 data, 99 positive, none negative; equal to certificate.json
+(iv)  C_1: 12 x 11 data, 97 positive, none negative; equal to certificate.json
+(iv)  C_2: 12 x 9 data, 74 positive, none negative; equal to certificate.json
+(iv)  C_3: 12 x 6 data, 42 positive, none negative; equal to certificate.json
+(iv)  C_4: 12 x 3 data, 15 positive, none negative; equal to certificate.json
+(iv)  C_5: 12 x 1 data, 3 positive, none negative; equal to certificate.json
+(iv)  total 504 data, 330 positive, 174 zero
+(v)   C_0 = G(u+v), C_5 = e^{15v} G(u); data of G = 364500000*(0,...,0,39,468,2090)
+PASS: independent symbolic audit agrees with the certificate.

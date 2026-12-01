@@ -1,0 +1,74 @@
+{
+ "title": "The exact Rényi order threshold for uniform entropy minimisers under log-concavity",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Entropy and variance both measure the spread of a distribution. For a fixed variance the Gaussian has the largest Shannon entropy; the reverse question, which distribution has the smallest entropy, needs a shape condition, and log-concavity is the natural one. R&eacute;nyi entropies form a family indexed by an order q. Bia&lstrok;obrzeski and Nayar solved the symmetric case for all orders (with Madiman, Nayar and Tkocz for orders up to one); Melbourne, Nayar and Roberto showed that the one-sided exponential minimises at Shannon order and every order above one. Orders below one were open.</p><p><strong>Results.</strong> (1) For one-dimensional log-concave densities, the uniform density minimises R&eacute;nyi entropy at fixed variance exactly for orders 0 &lt; q &le; 3/5, with equality only for uniform densities; at the critical order the sharp inequality reads (&int;f<sup>3/5</sup>)<sup>5</sup> &ge; 12 Var(f). For every order above 3/5 arbitrarily small exponential tilts of a uniform density do better, so 3/5 is the exact threshold. (2) The proof uses rearrangement and a perturbation (degrees-of-freedom) argument, credited to Melbourne, Nayar and Roberto, to reduce to densities whose logarithm has at most two affine pieces, and settles that three-parameter family with an exact certificate of 504 nonnegative integers (330 positive, 174 zero), all printed in the paper and checked by three programs. (3) For every order below one, minimisers exist, have compact support, are monotone and have at most two log-affine pieces with no flat initial piece. (4) The uniform density is a corner: every curved log-concave perturbation on the same interval increases the objective at first order; only the exponential tilt is decided at second order, where its coefficient changes sign at q = 3/5. (5) The sharp constant C<sub>q</sub> equals 12 up to order 3/5 and falls strictly to e<sup>2</sup> at order one. (6) A two-sided bound 12 Var X &le; N<sub>3/5</sub>(X) &le; 27 Var X and a 9/4 entropy-power inequality for sums without symmetry.</p><p><strong>Limits.</strong> Orders strictly between 3/5 and 1 remain open: the paper conjectures that truncated exponentials are the minimisers there, supported by multistart numerical optimisation at orders 0.61 to 0.9 only, which is not a proof. One dimension only. The 9/4 constant is not claimed to be optimal, and its symmetric version was known (Madiman, Nayar and Tkocz).</p><p><strong>Contents.</strong> The paper (LaTeX source with the two generated table files, and PDF), five Python scripts (four exact: standard library and SymPy; one numerical with mpmath, NumPy and SciPy that is not part of any proof), the certificate data, their outputs, the bibliography, a machine-readable index, a research-gate record, a review summary, a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with an exact integer certificate. Internal AI-assisted review only: a combined Claude review in four roles, a methodology review and proof audit that recomputed all 504 certificate data and all constants by a separate route, one revision round with extensions, and a re-review with a second proof audit of new and rewritten proofs; clean replays. No Astra/Codex review took place. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-01",
+ "keywords": [
+  "Rényi entropy",
+  "log-concave distributions",
+  "reverse entropy inequality",
+  "entropy-variance inequality",
+  "uniform distribution",
+  "sharp constant",
+  "exact certificate",
+  "exponential polynomials",
+  "entropy power"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/renyi-uniform-threshold-three-fifths/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/renyi-uniform-threshold-three-fifths/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1109/tit.2023.3243956",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/tit.2011.2158475",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/tit.2020.3032371",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00440-025-01431-3",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2108.10100",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:1811.00345",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2309.01840",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  replay:
+    name: Manifest; four exact programs under python -O; term table; negative control
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install SymPy (the numerical explorer is not run in CI)
+        run: python3 -m pip install sympy==1.14.0
+      - name: Run the exact programs in a fresh copy and compare with the shipped outputs
+        run: |
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/out"; cp -R code certificate_tables.tex term_table.tex "$D/"; cd "$D/code"
+          python3 -I -c 'import sys, sympy; print(sys.version, sympy.__version__)'
+          set -e
+          P="python3 -I -B -O"
+          $P verify_certificate.py > ../out/verify_certificate.stdout
+          $P check_tables.py > ../out/check_tables.stdout
+          $P audit_sympy.py > ../out/audit_sympy.stdout
+          $P check_series.py > ../out/check_series.stdout
+          python3 -I -B make_term_table.py
+          # Every output is exact: byte for byte.
+          for f in verify_certificate check_tables audit_sympy check_series; do cmp "../out/$f.stdout" "$GITHUB_WORKSPACE/results/$f.stdout"; done
+          cmp ../term_table.tex "$GITHUB_WORKSPACE/term_table.tex"
+          echo "all outputs match"
+      - name: Negative control (one certificate datum negated must fail under python -O)
+        run: |
+          N="$RUNNER_TEMP/neg"; mkdir -p "$N"; cp -R code "$N/"; cd "$N/code"
+          python3 -I - <<'PY'
+          import json
+          d = json.load(open('certificate.json'))
+          r = d['records'][0]['initial_data'][0]
+          i = next(k for k, x in enumerate(r) if x > 0); r[i] = -r[i]
+          json.dump(d, open('certificate.json', 'w'), indent=2)
+          PY
+          if python3 -I -B -O verify_certificate.py > out.txt 2>&1; then echo "corrupted certificate not detected"; exit 1; fi
+          grep "FAIL" out.txt; echo "negative control detected"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

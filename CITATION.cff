@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "The exact Rényi order threshold for uniform entropy minimisers under log-concavity"
+abstract: "Unrefereed research candidate. Among log-concave densities on the real line with a given variance, the uniform density minimises Rényi entropy exactly for orders 0 < q <= 3/5, with equality only for uniform densities; at the critical order the sharp inequality is (int f^{3/5})^5 >= 12 Var(f), and for every order above 3/5 small exponential tilts of a uniform density do better. The proof reduces to two-piece log-affine densities and settles them with an exact certificate of 504 nonnegative integers. For every order below one, minimisers exist, have compact support, are monotone and have at most two log-affine pieces; the uniform density is a first-order corner; the sharp constant falls strictly from 12 to e^2 between orders 3/5 and 1. Orders strictly between 3/5 and 1 remain open (a conjecture with numerical evidence at orders 0.61 to 0.9)."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24725892"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24725892"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24725891"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/renyi-uniform-threshold-three-fifths"
+url: "https://evidencepress.org/releases/renyi-uniform-threshold-three-fifths/"
+license: CC0-1.0
+keywords:
+  - Rényi entropy
+  - log-concave distributions
+  - reverse entropy inequality
+  - entropy-variance inequality
+  - exact certificate
+preferred-citation:
+  type: article
+  title: "The exact Rényi order threshold for uniform entropy minimisers under log-concavity"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24725892"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"
